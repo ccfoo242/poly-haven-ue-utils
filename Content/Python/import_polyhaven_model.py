@@ -128,6 +128,9 @@ def _run_model_import(source_folder=None):
         name="PolyHavenTempAssetsPipeline"
     )
 
+    common_meshes = assets_pipeline.get_editor_property("common_meshes_properties")
+    common_meshes.set_editor_property("recompute_normals", False)
+
     mesh_pipeline = assets_pipeline.get_editor_property("mesh_pipeline")
     mesh_pipeline.set_editor_property(
         "combine_static_meshes_behavior",
