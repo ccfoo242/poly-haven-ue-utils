@@ -3,7 +3,7 @@
 A collection of Editor Python utilities and Master Materials for importing and setting up [Poly Haven](https://polyhaven.com) assets — **3D Models**, **Textures**, and **HDRIs** — in **Unreal Engine 5.8+**.
 
 ## Why?
-Totally written with Gemini. I don't normally use Python but wanted a quick way to import Poly Haven assets into UE. I'm also mediocre at UE materials. Which means there's probably a lot of room for improvement. Any tips or suggestions are welcome.
+Totally written with Gemini. I don't normally use Python but wanted a quick way to import Poly Haven assets into UE. I'm also mediocre at UE materials. Which means there's probably a lot of room for improvement. I created multiple master materials that cover all the models I have encountered so far. Any tips or suggestions are welcome.
 
 ## Overview
 
@@ -86,7 +86,7 @@ Select any downloaded Poly Haven model folder and the script automatically impor
 
 ### Usage
 
-1. On [Poly Haven](https://polyhaven.com), select **ZIP** format in the download section, and check **FBX**, **AOR**, **Diffuse**, **DX Normal**, and if available, **Alpha** and **Displacement**. Some models have multiple materials, make sure you check those textures as well. Select the texture size and click Download. 
+1. On [Poly Haven](https://polyhaven.com), select **ZIP** format in the download section, and check **FBX**, **AOR**, **Diffuse**, **DX Normal**, and if available, **Alpha**, **Emissive**, and **Displacement**. Some models have multiple materials, make sure you check those textures as well. Select the texture size and click Download. 
 1. Since I always unzip to a folder with the same name as the zip, I get this folder structure:
    ```text
    hanging_industrial_lamp_4k/
@@ -120,7 +120,6 @@ Planned capabilities:
 
 Planned capabilities:
 * Import Poly Haven `.hdr` cubemap textures with proper settings.
-
 
 ---
 
