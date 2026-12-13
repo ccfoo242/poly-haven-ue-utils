@@ -2,6 +2,8 @@ import sys
 import traceback
 import unreal
 
+__version__ = "dev"
+
 # ==========================================
 # Register Import PolyHaven Model Button
 # ==========================================
@@ -29,3 +31,4 @@ def register_polyhaven_toolbar_button():
     tool_menus.refresh_all_widgets()
 
 register_polyhaven_toolbar_button()
+unreal.log(f"Poly Haven UE Utils v{__version__} loaded.")
