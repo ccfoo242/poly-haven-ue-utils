@@ -8,7 +8,7 @@ import unreal
 # CONFIGURATION - Update these paths and parameter names to match your project
 # ==============================================================================
 CONTENT_DEST_ROOT = "/Game/_Game/Models/PolyHaven"
-MASTER_MATERIAL_DIR = "/Game/PolyHaven/Materials"
+MASTER_MATERIAL_DIR = "/PolyHavenUEUtils/Materials"
 
 MASTER_MATERIALS = {
     "simple":     f"{MASTER_MATERIAL_DIR}/M_PolyHavenSimple",

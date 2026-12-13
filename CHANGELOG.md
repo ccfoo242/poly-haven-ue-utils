@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Converted the repository into a Content-Only Unreal Engine Plugin (`PolyHavenUEUtils.uplugin`) with automatic dependencies on `PythonScriptPlugin` and `EditorScriptingUtilities`.
+- Updated Master Material lookup path in `import_polyhaven_model.py` from `/Game/PolyHaven/Materials` to `/PolyHavenUEUtils/Materials`.
+- Updated GitHub release workflow to stamp `.uplugin` version metadata and package releases as a drop-in `PolyHavenUEUtils/` plugin folder.
+
 ### Planned
 
 - Poly Haven PBR Texture Set importer.
