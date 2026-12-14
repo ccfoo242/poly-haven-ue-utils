@@ -144,6 +144,9 @@ def _run_model_import(source_folder=None):
 
     material_pipeline = assets_pipeline.get_editor_property("material_pipeline")
     material_pipeline.set_editor_property("import_materials", False)
+    texture_pipeline = material_pipeline.get_editor_property("texture_pipeline")
+    if texture_pipeline:
+        texture_pipeline.set_editor_property("import_textures", False)
 
     import_params = unreal.ImportAssetParameters()
     import_params.is_automated = True
@@ -183,7 +186,7 @@ def _run_model_import(source_folder=None):
     if tasks:
         asset_tools.import_asset_tasks(tasks)
 
-    # Fix Texture Compression Settings (Linear for ARM/Disp/Alpha, Normal for Nor)
+    # Fix Texture Settings (Linear for ARM/Disp/Alpha, Normal for Nor, sRGB encoding override for EXR Diffuse)
     imported_textures = {}
     for asset_path in unreal.EditorAssetLibrary.list_assets(tex_dest_path):
         tex = unreal.EditorAssetLibrary.load_asset(asset_path)
@@ -197,9 +200,27 @@ def _run_model_import(source_folder=None):
             tex.set_editor_property("srgb", False)
             if "_nor_gl_" in name_lower:
                 tex.set_editor_property("flip_green_channel", True)
-        elif any(tok in name_lower for tok in ["_arm_", "_disp_", "_alpha_"]):
+        elif "_disp_" in name_lower:
+            tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_GRAYSCALE)
+            tex.set_editor_property("srgb", False)
+        elif "_alpha_" in name_lower:
+            tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_ALPHA)
+            tex.set_editor_property("srgb", False)
+        elif "_arm_" in name_lower:
             tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_MASKS)
             tex.set_editor_property("srgb", False)
+        elif any(tok in name_lower for tok in ["_diff_", "_emissive_"]):
+            tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_DEFAULT)
+            tex.set_editor_property("srgb", True)
+            import_data = tex.get_editor_property("asset_import_data")
+            source_file = import_data.get_first_filename() if import_data else ""
+            if source_file.lower().endswith(".exr"):
+                color_settings = tex.get_editor_property("source_color_settings")
+                color_settings.set_editor_property(
+                    "encoding_override",
+                    unreal.TextureSourceEncoding.TSE_S_RGB
+                )
+                tex.set_editor_property("source_color_settings", color_settings)
 
     # Group imported textures by their exact prefix
     texture_groups = {}
@@ -312,6 +333,7 @@ def _run_model_import(source_folder=None):
                     mi_asset, "Diffuse Texture Used", has_diffuse
                 )
 
+            mi_asset.set_editor_property("preview_mesh", unreal.SoftObjectPath(mesh.get_path_name()))
             unreal.MaterialEditingLibrary.update_material_instance(mi_asset)
 
             if is_static:
