@@ -1,6 +1,6 @@
 # Poly Haven Utilities for Unreal Engine
 
-A collection of Editor Python utilities and Master Materials for importing and setting up [Poly Haven](https://polyhaven.com) assets — **3D Models**, **Textures**, and **HDRIs** — in **Unreal Engine 5.8+**.
+A Content-Only Unreal Engine plugin providing Editor Python utilities and Master Materials for importing and setting up [Poly Haven](https://polyhaven.com) assets — **3D Models**, **Textures**, and **HDRIs** — in **Unreal Engine 5.8+**.
 
 ## Why?
 Totally written with Gemini. I don't normally use Python but wanted a quick way to import Poly Haven assets into UE. I'm also mediocre at UE materials. Which means there's probably a lot of room for improvement. I created multiple master materials that cover all the models I have encountered so far. Any tips or suggestions are welcome.
@@ -18,28 +18,28 @@ Totally written with Gemini. I don't normally use Python but wanted a quick way 
 ## Requirements
 
 * **Unreal Engine 5.8** or newer (`.uasset` files saved in UE 5.8 are not backward-compatible with earlier engine versions).
-* Enable these two built-in plugins in **Edit > Plugins** (restart the editor if prompted):
-  1. **Python Editor Script Plugin**
-  2. **Editor Scripting Utilities**
+* No C++ compiler or Visual Studio required (Content-Only plugin — works in Blueprint-only projects).
+* Built-in plugin dependencies (**Python Editor Script Plugin** and **Editor Scripting Utilities**) are declared in `PolyHavenUEUtils.uplugin` and enabled automatically when this plugin is enabled.
 
 ---
 
 ## Repository Structure
 
 ```text
-poly-haven-ue-utils/
+PolyHavenUEUtils/
+├── PolyHavenUEUtils.uplugin
+├── CHANGELOG.md
 ├── LICENSE
 ├── README.md
 └── Content/
-    ├── PolyHaven/
-    │   └── Materials/
-    │       ├── Functions/
-    │       │   └── MF_ScaleNormal.uasset
-    │       ├── M_PolyHavenAlpha.uasset
-    │       ├── M_PolyHavenDispAlpha.uasset
-    │       ├── M_PolyHavenDisplacement.uasset
-    │       ├── M_PolyHavenEmissive.uasset
-    │       └── M_PolyHavenSimple.uasset
+    ├── Materials/
+    │   ├── Functions/
+    │   │   └── MF_ScaleNormal.uasset
+    │   ├── M_PolyHavenAlpha.uasset
+    │   ├── M_PolyHavenDispAlpha.uasset
+    │   ├── M_PolyHavenDisplacement.uasset
+    │   ├── M_PolyHavenEmissive.uasset
+    │   └── M_PolyHavenSimple.uasset
     └── Python/
         ├── import_polyhaven_model.py # 3D Model folder importer & material builder script
         └── init_unreal.py            # Registers the Level Editor toolbar button on startup
@@ -49,20 +49,23 @@ poly-haven-ue-utils/
 
 ## Installation
 
-1. **Copy Files into Your Project:**
-   Copy the `Content/` folder from this repository directly into the root of your Unreal Engine project (merging with your existing `Content/` directory).
-   > **Important:** Keep the Master Materials in the exact relative folder path expected by the scripts, or update `MASTER_MATERIAL_DIR` in `Content/Python/import_polyhaven_model.py` to match where you placed them.
+1. **Install the Plugin into Your Project:**
+   * **From a Release ZIP:** Download the latest release `.zip` and extract it into your project's `Plugins/` folder (create `Plugins/` at the root of your Unreal project if it doesn't exist), so the plugin descriptor is at:
+     ```text
+     <YourProject>/Plugins/PolyHavenUEUtils/PolyHavenUEUtils.uplugin
+     ```
+   * **From Source (Git):** Clone this repository directly into `<YourProject>/Plugins/PolyHavenUEUtils`.
 
-2. **Verify Configuration (`import_polyhaven_model.py`):**
-   Open `Content/Python/import_polyhaven_model.py` and confirm the destination and Master Material paths at the top of the file match your project:
+2. **Enable the Plugin:**
+   Restart Unreal Editor. Open **Edit > Plugins**, search for **Poly Haven UE Utils** (under **Importers**), ensure it is enabled, and restart if prompted. Unreal will automatically enable **Python Editor Script Plugin** and **Editor Scripting Utilities**, run `Content/Python/init_unreal.py` on startup, and add the **Import PH Model** button to your Level Editor toolbar.
+
+3. **Configure Destination Path (`import_polyhaven_model.py`):**
+   Open `Plugins/PolyHavenUEUtils/Content/Python/import_polyhaven_model.py` and confirm the destination path at the top of the file matches your project:
    ```python
    CONTENT_DEST_ROOT = "/Game/_Game/Models/PolyHaven"
-   MASTER_MATERIAL_DIR = "/Game/PolyHaven/Materials"
+   MASTER_MATERIAL_DIR = "/PolyHavenUEUtils/Materials"
    ```
-   **Note:** The content folder in the Content Browser is actually `/Game` for some reason. So if you want the models to be saved under `Content/MyModels`, you need to set the content root to `/Game/MyModels`.
-
-3. **Restart Unreal Editor:**
-   Unreal automatically executes `Content/Python/init_unreal.py` on startup and adds the **Poly Haven** utilities to your Level Editor toolbar.
+   **Note:** Your project's `Content` folder is mounted at `/Game`. For example, to save imported models under `Content/MyModels`, set `CONTENT_DEST_ROOT = "/Game/MyModels"`. The plugin's Master Materials live under `/PolyHavenUEUtils/Materials` (visible in the Content Browser when **Settings > Show Plugin Content** is enabled).
 
 ---
 
